@@ -20,6 +20,7 @@ import com.onetrust.otpublishers.headless.Public.OTConsentUICallback;
 import com.onetrust.otpublishers.headless.Public.OTEventListener;
 import com.onetrust.otpublishers.headless.Public.OTPublishersHeadlessSDK;
 import com.onetrust.otpublishers.headless.Public.OTThemeConstants;
+import com.onetrust.otpublishers.headless.Public.OTUIDisplayReason.OTUIDisplayReason;
 import com.onetrust.otpublishers.headless.Public.PromptUIType;
 import com.onetrust.otpublishers.headless.Public.Response.OTResponse;
 import com.onetrust.otpublishers.headless.UI.UIType;
@@ -292,7 +293,7 @@ public class OneTrustPublishersNativeCmpPlugin implements FlutterPlugin, MethodC
       public void onListen(Object arguments, final EventChannel.EventSink events) {
         ot.addEventListener(new OTEventListener() {
           @Override
-          public void onShowBanner() {
+          public void onShowBanner(OTUIDisplayReason otuiDisplayReason) {
             events.success(new eventData("onShowBanner").format());
           }
 
@@ -312,7 +313,7 @@ public class OneTrustPublishersNativeCmpPlugin implements FlutterPlugin, MethodC
           }
 
           @Override
-          public void onShowPreferenceCenter() {
+          public void onShowPreferenceCenter(OTUIDisplayReason otuiDisplayReason) {
             events.success(new eventData("onShowPreferenceCenter").format());
           }
 
