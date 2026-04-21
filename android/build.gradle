@@ -1,0 +1,53 @@
+group 'com.onetrust.flutter.otpublishersnativesdk.onetrust_publishers_native_cmp'
+version '1.0'
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader('UTF-8') { reader ->
+        localProperties.load(reader)
+    }
+}
+
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+
+    dependencies {
+        classpath 'com.android.tools.build:gradle:7.1.0'
+    }
+}
+
+rootProject.allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+apply plugin: 'com.android.library'
+
+android {
+    compileSdkVersion 35
+
+    defaultConfig {
+        minSdkVersion 16
+    }
+    lintOptions {
+        disable 'InvalidPackage'
+    }
+
+    dependencies{
+        def shouldInclude = localProperties.getProperty("onetrust.includeTransitiveDependencies")
+
+        implementation ('com.onetrust.cmp:native-sdk:6.38.0.0') { //update SDK version here
+            
+            if(shouldInclude != null){
+                transitive = shouldInclude.toBoolean()
+            }
+        }
+        implementation 'androidx.appcompat:appcompat:1.0.2'
+    }
+}
